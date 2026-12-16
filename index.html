@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FEFAF0">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="يلا نصلي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>يلا نصلي</title>
+<link rel="stylesheet" href="style.css?v=117">
+</head>
+<body>
+
+<div id="decor" aria-hidden="true"></div>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="ic-pray" viewBox="0 0 24 24">
+    <path d="M12.6 3.2c-.6-.7-1.7-.7-2.3 0L6.1 8.9c-.5.6-.8 1.4-.8 2.2v5.2c0 1 1.3 1.5 2 .8l4.4-5.2c.4-.5.6-1.1.6-1.7V4.2c0-.4-.2-.8-.5-1Z" fill="currentColor" opacity=".9"/>
+    <path d="M11.4 3.2c.6-.7 1.7-.7 2.3 0l4.2 5.7c.5.6.8 1.4.8 2.2v5.2c0 1-1.3 1.5-2 .8l-4.4-5.2a2.6 2.6 0 0 1-.6-1.7V4.2c0-.4.2-.8.5-1Z" fill="currentColor" opacity=".5"/>
+    <path d="M9.6 17.2 12 20.4l2.4-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24">
+    <path d="M12 6.4C10.3 5 8.3 4.3 6 4.3c-.9 0-1.7.1-2.4.3v13.1c.7-.2 1.5-.3 2.4-.3 2.3 0 4.3.6 6 1.9 1.7-1.3 3.7-1.9 6-1.9.9 0 1.7.1 2.4.3V4.6c-.7-.2-1.5-.3-2.4-.3-2.3 0-4.3.7-6 2.1Z" fill="currentColor" opacity=".1"/>
+    <path d="M12 6.4C10.3 5 8.3 4.3 6 4.3c-.9 0-1.7.1-2.4.3v13.1c.7-.2 1.5-.3 2.4-.3 2.3 0 4.3.6 6 1.9 1.7-1.3 3.7-1.9 6-1.9.9 0 1.7.1 2.4.3V4.6c-.7-.2-1.5-.3-2.4-.3-2.3 0-4.3.7-6 2.1Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-gamepad" viewBox="0 0 24 24">
+    <path d="M7.6 8.2h8.8c2.5 0 4.4 2 4.7 4.4l.4 3.1c.2 1.6-1.6 2.6-2.8 1.5l-1.9-1.7a2.4 2.4 0 0 0-1.6-.6H8.8c-.6 0-1.2.2-1.6.6l-1.9 1.7C4.1 18.3 2.3 17.3 2.5 15.7l.4-3.1c.3-2.4 2.2-4.4 4.7-4.4Z" fill="currentColor" opacity=".1"/>
+    <path d="M7.6 8.2h8.8c2.5 0 4.4 2 4.7 4.4l.4 3.1c.2 1.6-1.6 2.6-2.8 1.5l-1.9-1.7a2.4 2.4 0 0 0-1.6-.6H8.8c-.6 0-1.2.2-1.6.6l-1.9 1.7C4.1 18.3 2.3 17.3 2.5 15.7l.4-3.1c.3-2.4 2.2-4.4 4.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M8 11v3.2M6.4 12.6h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="15.6" cy="11.6" r="1.05" fill="currentColor"/><circle cx="17.7" cy="13.7" r="1.05" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24">
+    <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8L12 3.6Z" fill="currentColor" opacity=".12"/>
+    <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8L12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-pencil" viewBox="0 0 24 24">
+    <path d="M4.6 19.4l1.1-4.2L15.6 5.3a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.8 18.4l-4.2 1Z" fill="currentColor" opacity=".1"/>
+    <path d="M4.6 19.4l1.1-4.2L15.6 5.3a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.8 18.4l-4.2 1Zm9.6-12 3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-mic" viewBox="0 0 24 24">
+    <rect x="9" y="2.8" width="6" height="11.2" rx="3" fill="currentColor" opacity=".12"/>
+    <rect x="9" y="2.8" width="6" height="11.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M5.4 11.4a6.6 6.6 0 0 0 13.2 0M12 18v3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-speaker" viewBox="0 0 24 24">
+    <path d="M4 9.6h3.1L11 6.1v11.8L7.1 14.4H4z" fill="currentColor" opacity=".12"/>
+    <path d="M4 9.6h3.1L11 6.1v11.8L7.1 14.4H4V9.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M14.4 9.2a4 4 0 0 1 0 5.6M17 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-hand" viewBox="0 0 24 24">
+    <path d="M10 13V6.2a1.7 1.7 0 0 1 3.4 0V12h.6V9a1.6 1.6 0 0 1 3.2 0v3h.6v-1.6a1.6 1.6 0 0 1 3.2 0v5.3c0 2.5-1.9 4.4-4.4 4.4h-1.6c-1.3 0-2.5-.6-3.2-1.7l-3-4.6c-.5-.8-.2-1.8.6-2.2.7-.3 1.5-.1 1.9.5l.7 1.1Z" fill="currentColor" opacity=".1"/>
+    <path d="M10 13V6.2a1.7 1.7 0 0 1 3.4 0V12h.6V9a1.6 1.6 0 0 1 3.2 0v3h.6v-1.6a1.6 1.6 0 0 1 3.2 0v5.3c0 2.5-1.9 4.4-4.4 4.4h-1.6c-1.3 0-2.5-.6-3.2-1.7l-3-4.6c-.5-.8-.2-1.8.6-2.2.7-.3 1.5-.1 1.9.5l.7 1.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8.4 5.4 18.6 12 8.4 18.6V5.4Z" fill="currentColor"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="ic-tiles" viewBox="0 0 24 24">
+    <rect x="3.6" y="3.6" width="6.4" height="6.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="14" y="3.6" width="6.4" height="6.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="3.6" y="14" width="6.4" height="6.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M14.4 15h5.6M14.4 18h5.6M14.4 21h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-puzzle" viewBox="0 0 24 24">
+    <path d="M9.4 4.4a2.2 2.2 0 0 1 4.4 0v1h3.4v3.3h1a2.2 2.2 0 0 1 0 4.4h-1V17h-3.4v1a2.2 2.2 0 0 1-4.4 0v-1H6.1v-3.4h1a2.2 2.2 0 0 1 0-4.4h-1V5.4h3.3v-1Z" fill="currentColor" opacity=".1"/>
+    <path d="M9.4 4.4a2.2 2.2 0 0 1 4.4 0v1h3.4v3.3h1a2.2 2.2 0 0 1 0 4.4h-1V17h-3.4v1a2.2 2.2 0 0 1-4.4 0v-1H6.1v-3.4h1a2.2 2.2 0 0 1 0-4.4h-1V5.4h3.3v-1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" fill="currentColor" opacity=".1"/>
+    <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M8.4 12.3l2.5 2.4 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-cross" viewBox="0 0 24 24"><path d="M12 3.4v17.2M6.2 9.2h11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24">
+    <path d="M12 20.2S4.6 15.7 4.6 10.8A4.2 4.2 0 0 1 12 7.9a4.2 4.2 0 0 1 7.4 2.9c0 4.9-7.4 9.4-7.4 9.4Z" fill="currentColor" opacity=".12"/>
+    <path d="M12 20.2S4.6 15.7 4.6 10.8A4.2 4.2 0 0 1 12 7.9a4.2 4.2 0 0 1 7.4 2.9c0 4.9-7.4 9.4-7.4 9.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-leaf" viewBox="0 0 24 24">
+    <path d="M5 19.2C5 10.9 10.1 5.4 19.4 5.2c.2 9.3-5.3 14.4-13.6 14.4L5 19.2Z" fill="currentColor" opacity=".1"/>
+    <path d="M5 19.2C5 10.9 10.1 5.4 19.4 5.2c.2 9.3-5.3 14.4-13.6 14.4L5 19.2Zm4.4-3.8c2-3.1 4.7-5.3 7.4-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-sparkle" viewBox="0 0 24 24">
+    <path d="M12 3.6l1.9 5.5 5.5 1.9-5.5 1.9L12 18.4l-1.9-5.5L4.6 11l5.5-1.9L12 3.6Z" fill="currentColor" opacity=".12"/>
+    <path d="M12 3.6l1.9 5.5 5.5 1.9-5.5 1.9L12 18.4l-1.9-5.5L4.6 11l5.5-1.9L12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-paw" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="16.2" rx="5.2" ry="4.1" fill="currentColor" opacity=".12"/>
+    <ellipse cx="12" cy="16.2" rx="5.2" ry="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="6.4" cy="9.4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="12" cy="7.4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="17.6" cy="9.4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="ic-replay" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 1 2.2 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.2 7.6v4.6h4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6.4" y="6.4" width="11.2" height="11.2" rx="2" fill="currentColor"/></symbol>
+</svg>
+
+
+<div id="app">
+
+  <header id="topbar">
+    <button id="homeBtn" class="icon-btn" type="button" aria-label="الرئيسية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></svg>
+    </button>
+    <button id="teachBtn" class="teach-pill" type="button" hidden>
+      <span class="q">؟</span> علّمني
+    </button>
+    <button id="skipBtn" class="icon-btn" type="button" aria-label="التالي" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main id="stage">
+
+    <!-- ٠) بوابة الرحلة -->
+    <section class="screen" id="s-start">
+      <div class="sp-hero" aria-hidden="true">
+        <div class="sp-halo"></div>
+        <img class="sp-hero-img" src="assets/hero-jc.webp" alt="" decoding="async">
+      </div>
+
+      <div class="sp-logo">
+        <svg class="sp-cross" viewBox="0 0 24 30" aria-hidden="true">
+          <path d="M12 3v24M4 12h16" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+          <path d="M12 3v24M4 12h16" fill="none" stroke="#C9A86A" stroke-width="4.4" stroke-linecap="round"/>
+        </svg>
+        <svg class="sp-word" viewBox="-30 -778 3727 1302" aria-hidden="true"><path d="M1039 0V-116H1145V0ZM792 0Q787 0 783.0 -4.0Q779 -8 777.0 -15.5Q775 -23 773.5 -34.0Q772 -45 772 -58Q772 -76 774.0 -88.5Q776 -101 780.5 -108.5Q785 -116 792 -116ZM906 0V-707H1039V0ZM792 0V-116H906V0ZM934 0V-116Q939 -116 943.0 -112.0Q947 -108 949.0 -100.0Q951 -92 952.5 -81.5Q954 -71 954 -58Q954 -45 952.5 -34.0Q951 -23 949.0 -15.5Q947 -8 943.0 -4.0Q939 0 934 0ZM345 248Q280 248 224.5 229.5Q169 211 128.0 178.5Q87 146 63.5 101.5Q40 57 40 5Q40 -14 43.0 -44.0Q46 -74 51.5 -113.0Q57 -152 64 -196L196 -178Q186 -115 180.0 -66.0Q174 -17 174 3Q174 41 195.0 70.0Q216 99 254.5 115.5Q293 132 345 132H628Q693 132 725.0 99.0Q757 66 757 3V-35H890V3Q890 75 858.0 130.0Q826 185 767.5 216.5Q709 248 628 248ZM713 0Q667 0 624.5 -10.0Q582 -20 544 -46L620 -142Q636 -131 648.5 -125.5Q661 -120 676.5 -118.0Q692 -116 713 -116H934V0ZM1145 0V-116Q1150 -116 1154.0 -112.0Q1158 -108 1160.0 -100.0Q1162 -92 1163.5 -81.5Q1165 -71 1165 -58Q1165 -45 1163.5 -34.0Q1162 -23 1160.0 -15.5Q1158 -8 1154.0 -4.0Q1150 0 1145 0ZM311 454V340H440V454ZM493 454V340H622V454Z M1922 0V-116H2027V0ZM1145 0Q1139 0 1135.5 -4.0Q1132 -8 1129.5 -15.5Q1127 -23 1126.0 -34.0Q1125 -45 1125 -58Q1125 -76 1127.0 -88.5Q1129 -101 1133.5 -108.5Q1138 -116 1145 -116ZM1145 0V-116H1901L1788 -18V-228Q1788 -285 1773.0 -319.5Q1758 -354 1729.5 -370.0Q1701 -386 1661 -386Q1618 -386 1579.5 -369.0Q1541 -352 1508.0 -325.0Q1475 -298 1447.0 -267.0Q1419 -236 1397.0 -207.5Q1375 -179 1359 -159L1329 -256Q1368 -303 1399.0 -342.0Q1430 -381 1458.5 -411.0Q1487 -441 1518.5 -461.0Q1550 -481 1587.5 -491.5Q1625 -502 1675 -502Q1742 -502 1789.0 -479.5Q1836 -457 1865.5 -418.0Q1895 -379 1908.5 -330.0Q1922 -281 1922 -228V0ZM1271 -116V-502H1405V-116ZM2027 0V-116Q2033 -116 2036.5 -112.0Q2040 -108 2042.5 -100.0Q2045 -92 2046.0 -81.5Q2047 -71 2047 -58Q2047 -45 2046.0 -34.0Q2045 -23 2042.5 -15.5Q2040 -8 2036.5 -4.0Q2033 0 2027 0Z M2027 0V-116H2210L2132 -51V-502H2266V0ZM2027 0Q2021 0 2017.5 -4.0Q2014 -8 2011.5 -15.5Q2009 -23 2008.0 -34.0Q2007 -45 2007 -58Q2007 -76 2009.0 -88.5Q2011 -101 2015.5 -108.5Q2020 -116 2027 -116ZM2132 -594V-708H2266V-594Z M3175 0V-116H3280V0ZM2597 0V-116H3105L3041 -50V-707H3175V0ZM2736 -116V-567H2869V-116ZM3280 0V-116Q3286 -116 3289.5 -112.0Q3293 -108 3295.5 -100.0Q3298 -92 3299.0 -81.5Q3300 -71 3300 -58Q3300 -45 3299.0 -34.0Q3298 -23 3295.5 -15.5Q3293 -8 3289.5 -4.0Q3286 0 3280 0Z M3280 0V-116H3517L3439 -51V-502H3572V0ZM3280 0Q3274 0 3270.5 -4.0Q3267 -8 3264.5 -15.5Q3262 -23 3261.0 -34.0Q3260 -45 3260 -58Q3260 -76 3262.0 -88.5Q3264 -101 3268.5 -108.5Q3273 -116 3280 -116ZM3316 213V99H3445V213ZM3498 213V99H3627V213Z" fill="#8E4B4B" stroke="#FFFFFF" stroke-width="60" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/></svg>
+        <p class="sp-sub">رحلة صغيرة كل يوم</p>
+      </div>
+
+      <div class="sp-spacer"></div>
+
+      <div class="sp-hello" id="startHelloRow">
+        <p class="sp-hello-t" id="startHello"></p>
+        <button class="sp-edit" id="startEdit" type="button" aria-label="غيّر الاسم">
+          <svg class="ic" aria-hidden="true"><use href="#ic-pencil"/></svg>
+        </button>
+      </div>
+
+      <button class="sp-cta" id="startGo" type="button">يلا نبدأ</button>
+
+    </section>
+
+    <!-- ١) اسم الطفل -->
+    <section class="screen" id="s-name">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span></div>
+      <div class="trail" aria-hidden="true"></div>
+      <img class="name-kid" id="nameKid" data-char src="assets/character.webp" alt="الشخصية" loading="lazy" decoding="async">
+      <p class="name-bubble" id="nameBubble">اسمك إيه؟</p>
+      <input class="text-input name-input" id="nameInput" type="text" placeholder="اكتب اسمك هنا" maxlength="24" autocomplete="off" enterkeyhint="done">
+      <div class="name-rec2" hidden>
+        <button class="pill-link" id="recName2" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-mic"/></svg><span>سجّل اسم الطفل</span></button>
+        <span class="rec-for">للبابا</span>
+      </div>
+      <p class="rec-state2" id="recState2" hidden></p>
+      <button class="btn btn-big" id="nameDone" type="button">يلا</button>
+    </section>
+
+    <!-- ١ب) اختيار الشخصية -->
+    <section class="screen" id="s-char">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="hill hill1"></span><span class="hill hill2"></span></div>
+      <div class="trail" aria-hidden="true"></div>
+      <p class="pick-q">مين تحب يمشي معاك؟</p>
+      <div class="char-row" id="charRow"></div>
+      <button class="btn btn-big" id="charGo" type="button" hidden>هو ده صاحبي</button>
+    </section>
+
+    <!-- ٢) تشجيع بعد الاسم -->
+    <section class="screen" id="s-hello">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="hill hill1"></span><span class="hill hill2"></span><svg class="chapel" viewBox="0 0 120 96" aria-hidden="true"><path d="M60 4v11M55.5 9h9" fill="none" stroke="#D9A24A" stroke-width="3" stroke-linecap="round"/><path d="M16 46 60 20l44 26z" fill="#EEA08A"/><rect x="26" y="46" width="68" height="44" rx="7" fill="#FFFDF7" stroke="#EFE2CC" stroke-width="2"/><path d="M52 90V70a8 8 0 0 1 16 0v20z" fill="#C9E0F2"/><circle cx="42" cy="60" r="5" fill="#FFE7A8" stroke="#E7C98A" stroke-width="2"/><circle cx="78" cy="60" r="5" fill="#FFE7A8" stroke="#E7C98A" stroke-width="2"/></svg></div>
+      <div class="trail" aria-hidden="true"></div>
+      <img class="home-kid" id="helloKid" data-char src="assets/character.webp" alt="الشخصية" loading="lazy" decoding="async">
+      <p class="cheer-line" id="helloLine"></p>
+      <button class="btn btn-big" id="helloNext" type="button">يلا</button>
+    </section>
+
+    <!-- ٣) نصلي إيه النهاردة -->
+    <!-- ٣) رشم الصليب -->
+    <section class="screen" id="s-cross">
+      <p class="call-bubble" id="crossCall"></p>
+      <h2 class="screen-title" id="crossTitle">نرشم الصليب</h2>
+      <div class="figure-wrap">
+        <img class="figure cross-kid" src="assets/character.webp" alt="" loading="lazy" decoding="async">
+        <span class="dot" data-dot="0"></span>
+        <span class="dot" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+        <span class="dot" data-dot="3"></span>
+        <span class="hand" id="hand"><svg class="ic" aria-hidden="true"><use href="#ic-hand"/></svg></span>
+      </div>
+      <p class="cross-hint" id="crossHint" hidden>حط إيدك فوق</p>
+      <p class="cross-line" id="crossLine">
+        <span data-w="0">باسم الآب</span>
+        <span data-w="1">والابن</span>
+        <span data-w="2">والروح القدس</span>
+        <span data-w="3">إله واحد</span>
+        <span data-w="4">آمين</span>
+      </p>
+      <button class="listen-btn cross-full" id="crossFull" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-speaker"/></svg><span>اسمع الجملة كاملة</span></button>
+      <button class="ctl-next-big" id="crossDone" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>
+        <span>كمّل</span>
+      </button>
+    </section>
+
+    <!-- مقدمة صلاة -->
+    <section class="screen" id="s-intro">
+      <p class="call-bubble" id="introCall"></p>
+      <div class="intro-badge" id="introBadge">١</div>
+      <h2 class="intro-title" id="introTitle">أبانا الذي</h2>
+      <p class="intro-sub" id="introSub">هنقولها جملة جملة</p>
+      <button class="btn btn-big" id="introStart" type="button">يلا نبدأ</button>
+    </section>
+
+    <!-- الصلاة جملة جملة -->
+    <section class="screen" id="s-pray">
+      <div class="scene-head" aria-hidden="true"><img src="assets/scenes/pray-bg.webp?v=117" alt="" loading="lazy" decoding="async"></div>
+      <div class="bubble-row pray-row">
+        <p class="bubble" id="prayName">قول معايا</p>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="pray-text" id="prayText"></p>
+      <p class="cheer-chip" id="prayCheer" hidden></p>
+      <div class="pray-chips">
+        <button class="mode-toggle" id="modeBtn" type="button">
+          <span class="m-ico" id="modeIcon"><svg class="ic" aria-hidden="true"><use href="#ic-hand"/></svg></span><span id="modeTxt">أنا هدوس</span>
+        </button>
+        <button class="rate-btn" id="rateBtn" type="button" aria-label="سرعة الصوت"><span class="rate-lbl">السرعة</span><span id="rateVal">١×</span></button>
+      </div>
+      <div class="pray-ctl">
+        <button class="ctl" id="ctlBack" type="button" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16.5 12l-7 7"/></svg>
+        </button>
+        <button class="ctl" id="ctlPlay" type="button" aria-label="تشغيل">
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="playIcon"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="ctl-wrap">
+          <span class="ring" id="ctlRing" aria-hidden="true"></span>
+          <button class="ctl next" id="ctlNext" type="button" aria-label="كمّل">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- خلصنا الصلاة؟ -->
+    <section class="screen" id="s-after">
+      <div class="bubble-row">
+        <p class="bubble" id="afterMsg">خلصنا؟</p>
+      </div>
+      <p class="cheer-line" id="afterCheer"></p>
+      <button class="btn btn-big" id="afterDone" type="button">خلصنا</button>
+      <button class="parent-link" id="afterMore" type="button">الصلاة اللي بعدها</button>
+    </section>
+
+    <!-- صحّحلي -->
+    <section class="screen" id="s-fix">
+      <div class="bubble-row">
+        <p class="bubble" id="fixBubble">صحّحلي</p>
+      </div>
+      <p class="wrong-line" id="fixWrong"></p>
+      <p class="game-hint">دوس على الصح</p>
+      <div class="chips" id="fixChips"></div>
+    </section>
+
+    <!-- ٧) الألعاب -->
+    <section class="screen" id="s-games">
+      <h2 class="screen-title">يلا نلعب</h2>
+      <div class="game-list">
+        <button class="game-tile" type="button" data-game="1">
+          <span class="tile-emoji"><svg class="ic" aria-hidden="true"><use href="#ic-tiles"/></svg></span><span class="tile-name">رتّب الآية</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- لعبة رتّب الآية -->
+    <section class="screen" id="s-order">
+      <div class="scene-head" aria-hidden="true"><img src="assets/scenes/order-bg.webp?v=117" alt="" loading="lazy" decoding="async"></div>
+      <div class="ord-head">
+        <button class="ord-back" id="ordBack" type="button" aria-label="رجوع"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="ord-badge" id="ordBadge">رتّب الآية</span>
+        <button class="ord-album" id="ordAlbum" type="button">ألبومي</button>
+      </div>
+      <div class="ord-panel">
+        <p class="ord-verse" id="ordVerse"></p>
+        <p class="ord-ref" id="ordRef"></p>
+      </div>
+      <div class="ord-slots" id="ordSlots"></div>
+      <div class="ord-pool" id="ordPool"></div>
+      <p class="ord-hint" id="ordHint">اسمع الآية…</p>
+    </section>
+
+    <!-- ألبوم الاستيكرات -->
+    <section class="screen screen-scroll" id="s-album">
+      <div class="scene-head" aria-hidden="true"><img src="assets/scenes/reward-bg.webp?v=117" alt="" loading="lazy" decoding="async"></div>
+      <h2 class="screen-title">ألبومي</h2>
+      <div class="album-grid" id="albumGrid"></div>
+      <button class="btn btn-small" id="albumBack" type="button">تمام</button>
+    </section>
+
+    <!-- استيكر جديد -->
+    <div class="ord-sticker" id="ordSticker" aria-hidden="true">
+      <div class="ord-stick-card">
+        <span class="ord-stick-disc" id="ordStickArt"></span>
+        <p class="ord-stick-t" id="ordStickText"></p>
+        <p class="ord-stick-s">كسبت استيكر جديد في الألبوم</p>
+        <div class="ord-stick-btns">
+          <button class="btn btn-small btn-gold" id="ordNext" type="button">كمّل</button>
+          <button class="btn btn-small" id="ordAgain" type="button">أعيد الآية</button>
+          <button class="btn btn-small" id="ordHome" type="button">مساعدة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ٨) المفاجأة -->
+    <section class="screen" id="s-surprise">
+      <p class="surprise-label">مفاجأة!</p>
+      <div class="animal-card"><span id="animalEmoji"><svg class="ic" aria-hidden="true"><use href="#ic-paw"/></svg></span></div>
+      <p class="star-msg" id="surpriseMsg"></p>
+      <button class="btn btn-big" id="surpriseHome" type="button">تمام</button>
+      <button class="parent-link" id="surpriseAgain" type="button">نلعب تاني</button>
+    </section>
+
+    <!-- إنجازي -->
+    <section class="screen screen-scroll" id="s-win">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="hill hill1"></span><span class="hill hill2"></span></div>
+      <div class="trail" aria-hidden="true"></div>
+      <h2 class="screen-title">إنجازي</h2>
+      <div class="win-card">
+        <p class="win-streak" id="winStreak"></p>
+        <div class="win-stars" id="winStars"></div>
+        <p class="win-badge" id="winBadge" hidden></p>
+        <p class="win-today" id="winToday"></p>
+        <p class="win-cheer" id="winCheer"></p>
+      </div>
+      <button class="btn btn-big" id="winDone" type="button">تمام</button>
+      <button class="pill-link" id="winExtra" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-pray"/></svg><span>صلوات صغيرة</span></button>
+    </section>
+
+    <!-- صلوات صغيرة -->
+    <section class="screen" id="s-extra">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span></div>
+      <div class="trail" aria-hidden="true"></div>
+      <p class="pick-q">صلوات صغيرة</p>
+      <div class="extra-list" id="extraCards"></div>
+      <button class="btn btn-big btn-ghosted" id="extraBack" type="button">رجوع</button>
+    </section>
+
+    <!-- صلاة ارتجالية -->
+    <section class="screen" id="s-spont">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="hill hill1"></span><span class="hill hill2"></span></div>
+      <p class="spont-icon" id="spontIcon"><svg class="ic" aria-hidden="true"><use href="#ic-pray"/></svg></p>
+      <p class="spont-title" id="spontTitle"></p>
+      <p class="spont-text" id="spontText"></p>
+      <button class="btn btn-big" id="spontDone" type="button">آمين</button>
+    </section>
+
+    <!-- بوابة الأب -->
+    <section class="screen" id="s-gate">
+      <h2 class="screen-title">للأب</h2>
+      <p class="gate-sub">اضغط مطوّل ٤ ثواني</p>
+      <button class="hold-btn" id="holdBtn" type="button">
+        <span class="hold-ring" aria-hidden="true"></span>
+        <span class="hold-label">اضغط هنا</span>
+      </button>
+    </section>
+
+    <!-- ٩) شاشة الأب -->
+    <section class="screen screen-scroll" id="s-parent">
+      <h2 class="screen-title">لوحة الأب</h2>
+
+      <div class="card">
+        <h3 class="card-title">اسم الطفل</h3>
+        <input class="text-input" id="kidName" type="text" placeholder="اسم الطفل" maxlength="24">
+        <div class="name-rec" hidden>
+          <button class="btn btn-small" id="recName" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-mic"/></svg><span>سجّل اسم الطفل</span></button>
+          <button class="btn btn-small btn-ghosted" id="playName" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg><span>اسمع</span></button>
+          <span class="rec-state" id="recState"></span>
+        </div>
+        <p class="card-note">الاسم بيتكتب هنا وبس. مفيش جملة مسجّلة بتقول الاسم، فالصوت زي ما هو مهما غيّرته — ولو سبت المكان فاضي، التطبيق مش هينده على حد باسم.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">صوتك انت لكل جملة</h3>
+        <p class="card-note">سجّل بصوتك مرة واحدة، والتطبيق هيشغّل صوتك بدل الصوت الحالي.</p>
+        <div class="voice-list" id="voiceList"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">إعدادات</h3>
+        <label class="switch-row">
+          <input type="checkbox" id="rhythmToggle">
+          <span>إيقاع خفيف تحت الصلاة</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">رسالة النهارده</h3>
+        <pre class="msg-box" id="dailyMsg"></pre>
+        <div class="row-btns">
+          <button class="btn btn-small" id="copyMsg" type="button">انسخ</button>
+          <button class="btn btn-small btn-gold" id="waMsg" type="button">ابعت</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">التقدم</h3>
+        <p class="card-note" id="progressText"></p>
+        <button class="btn btn-small btn-danger" id="resetBtn" type="button">مسح التقدم</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">مصادر النصوص</h3>
+        <ul class="src-list" id="srcList"></ul>
+      </div>
+
+      <button class="btn btn-big btn-ghosted" id="parentBack" type="button">رجوع</button>
+    </section>
+
+  
+    <!-- الهب الرئيسي -->
+    <section class="screen" id="s-hub">
+      <div class="hub-hero" aria-hidden="true">
+        <div class="hub-halo"></div>
+        <img class="hub-hero-img" src="assets/hero-luka.webp" alt="" loading="lazy" decoding="async">
+        <div class="hub-ground"></div>
+      </div>
+
+      <div class="hub-balloon"><p id="hubHello"></p></div>
+
+      <button class="hub-trophy" id="hubTrophy" type="button" aria-label="معرض البطولات">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M11 5h10v6a5 5 0 0 1-10 0Z" fill="#F6D9A0" stroke="#C9A24A" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M11 7H7.5v2.5A4.5 4.5 0 0 0 12 14M21 7h3.5v2.5A4.5 4.5 0 0 1 20 14" fill="none" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M16 16v4M13.5 20h5l1 4h-7Z" fill="#F6D9A0" stroke="#C9A24A" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12.5 24h7" stroke="#C9A24A" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="hub-carousel" id="hubCar" role="group" aria-label="الاختيارات"></div>
+      <div class="hub-nav">
+        <button class="hub-arrow" id="hubNext" type="button" aria-label="اللي بعده">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="hub-dots" id="hubDots" aria-hidden="true"></div>
+        <button class="hub-arrow" id="hubPrev" type="button" aria-label="اللي قبله">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="screen screen-scroll" id="s-trophy">
+      <h2 class="screen-title">معرض البطولات</h2>
+      <div class="trophy-list" id="trophyList"></div>
+      <button class="btn btn-big btn-ghosted" id="trophyBack" type="button">رجوع</button>
+    </section>
+
+
+    <!-- قايمة القصص -->
+    <section class="screen" id="s-stories">
+      <div class="scene-head" aria-hidden="true"><img src="assets/scenes/stories-bg.webp?v=117" alt="" loading="lazy" decoding="async"></div>
+      <p class="pick-q">تحب نحكي إيه النهاردة؟</p>
+      <div class="story-list" id="storyList"></div>
+    </section>
+
+    <!-- قارئ القصة -->
+    <section class="screen" id="s-reader">
+      <p class="reader-title" id="readerTitle"></p>
+      <div class="reader-fig"><img id="readerImg" src="" alt=""></div>
+      <div class="reader-bar">
+        <button class="rd-btn" id="readerPrev" type="button">السابق</button>
+        <span class="reader-count" id="readerCount"></span>
+        <button class="rd-btn" id="readerNext" type="button">التالي</button>
+      </div>
+      <button class="listen-btn" id="readerReplay" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-speaker"/></svg><span>اسمع تاني</span></button>
+    </section>
+
+    <!-- صلاة النوم كاملة -->
+    <section class="screen" id="s-nom">
+      <div class="scene-head" aria-hidden="true"><img src="assets/scenes/prayer-intro.webp?v=117" alt="" decoding="async"></div>
+      <h2 class="screen-title">صلاة النوم</h2>
+      <p class="nom-sub">من الأجبية — <span id="nomCount"></span></p>
+      <div class="nom-list" id="nomList"></div>
+      <div class="nom-nav">
+        <button class="rd-btn" id="nomBack" type="button">رجوع</button>
+        <button class="rd-btn" id="nomStart" type="button">ابدأ من الأول</button>
+      </div>
+      <button class="rd-btn nom-done" id="nomDone" type="button">خلصنا — يلا نلعب</button>
+    </section>
+
+    <section class="screen" id="s-nomread">
+      <div class="nom-bar">
+        <button class="rd-btn" id="nomList2" type="button">الأقسام</button>
+        <span class="reader-count" id="nomPos"></span>
+      </div>
+      <h2 class="nom-title" id="nomTitle"></h2>
+      <div class="nom-hero" id="nomHero" hidden></div>
+      <div class="nom-body" id="nomBody"></div>
+      <div class="nom-nav">
+        <button class="rd-btn" id="nomPrev" type="button">السابق</button>
+        <button class="rd-btn" id="nomListen" type="button">اسمع</button>
+        <button class="rd-btn" id="nomNext" type="button">التالي</button>
+      </div>
+    </section>
+
+</main>
+
+  <div id="teach" aria-hidden="true">
+    <div class="teach-card" role="dialog" aria-modal="true">
+      <h3 id="teachTitle">علّمني</h3>
+      <button class="teach-play" id="teachPlay" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg><span>سمّعني</span></button>
+      <div id="teachBody"></div>
+      <button class="btn btn-big" id="teachClose" type="button">فهمت</button>
+    </div>
+  </div>
+
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="handGuide" aria-hidden="true"><span class="ring"></span><span class="h"><svg class="ic" aria-hidden="true"><use href="#ic-hand"/></svg></span></div>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<script src="app.js?v=117"></script>
+</body>
+</html>
