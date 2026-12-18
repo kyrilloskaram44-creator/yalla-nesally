@@ -112,6 +112,8 @@
   var paintCanvas = null, paintCtx = null, view = null, viewCtx = null;
   var undoStack = [], colour = '#e8453c', radius = 14, erasing = false;
   var busy = false;
+  var curN = 0;
+  var saveT = null;
 
   var PALETTE = ['#e8453c', '#f2803c', '#f7c948', '#8bc34a', '#2e9e5b', '#1f9d9d',
     '#3a7bd5', '#4b4bd6', '#7b4bd6', '#b44bd6', '#e04b9a', '#e8456d',
@@ -121,6 +123,7 @@
 
   function openDrawing(it) {
     curIdx = ITEMS.indexOf(it);
+    curN = it.n;
     show('draw');
     var body = root.querySelector('.yc30-body');
     root.querySelector('.yc30-title').textContent = it.n + '. ' + it.title;
@@ -200,6 +203,44 @@
     lineArt.src = src;
   }
 
+
+  /* ---------- حفظ رسمة الطفل على الجهاز ---------- */
+  var STORE = 'yc30.d.';
+  function storeKey(n) { return STORE + n; }
+
+  function saveNow() {
+    if (!colours) return;
+    var arr = [];
+    for (var i = 0; i < colours.length; i++) {
+      if (colours[i]) arr.push([i, colours[i]]);
+    }
+    try {
+      if (!arr.length) localStorage.removeItem(storeKey(curN));
+      else localStorage.setItem(storeKey(curN), JSON.stringify(arr));
+    } catch (e) { /* مساحة مليانة أو وضع خاص — بنكمل من غير حفظ */ }
+  }
+
+  function saveSoon() {
+    if (saveT) clearTimeout(saveT);
+    saveT = setTimeout(saveNow, 400);
+  }
+
+  function restore() {
+    var raw = null;
+    try { raw = localStorage.getItem(storeKey(curN)); } catch (e) { raw = null; }
+    if (!raw) return;
+    var arr;
+    try { arr = JSON.parse(raw); } catch (e) { return; }
+    if (!arr || !arr.length) return;
+    for (var i = 0; i < arr.length; i++) {
+      var id = arr[i][0], col = arr[i][1];
+      if (typeof id !== 'number' || typeof col !== 'string') continue;
+      if (id < 0 || id >= regionPix.length) continue;
+      paintRegion(id, col, false);
+    }
+    undoStack = [];
+  }
+
   function prepare() {
     var off = document.createElement('canvas');
     off.width = W; off.height = H;
@@ -243,6 +284,7 @@
     paintCanvas.width = W; paintCanvas.height = H;
     paintCtx = paintCanvas.getContext('2d');
     paintData = paintCtx.createImageData(W, H);
+    restore();
     busy = false;
     var ld = root.querySelector('.yc30-load');
     if (ld) ld.remove();
@@ -298,7 +340,7 @@
         if (paintRegion(id, col, record)) changed = true;
       }
     }
-    if (changed) draw();
+    if (changed) { draw(); saveSoon(); }
   }
 
   var drawing = false;
@@ -346,7 +388,7 @@
       var o = px[i] * 4;
       buf[o] = r; buf[o + 1] = g; buf[o + 2] = b; buf[o + 3] = a;
     }
-    draw();
+    draw(); saveSoon();
   }
 
   function clearAll() {
@@ -354,7 +396,7 @@
     undoStack = [];
     colours = new Array(regionPix.length).fill(null);
     paintData = paintCtx.createImageData(W, H);
-    draw();
+    draw(); saveNow();
   }
 
   /* ---------- الفتح من كارت «ألوان» ---------- */
@@ -364,7 +406,46 @@
     show('sections');
   }
 
-  window.YallaColor30 = { open: open, close: close };
+  window.YallaColor30 = { open: open, close: close, wipe: clearAllSaves };
+
+
+  /* ---------- مسح الحفظ من لوحة الأب ---------- */
+  function clearAllSaves() {
+    try {
+      var raw = localStorage.getItem('yalla-nesally-v1');
+      if (raw) {
+        var db = JSON.parse(raw);
+        db.progress = {}; db.memorized = {}; db.stickers = [];
+        db.ordLv = 0; db.sessions = 0; db.lastDay = null; db.lastLine = null;
+        localStorage.setItem('yalla-nesally-v1', JSON.stringify(db));
+      }
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('yc30.d.') === 0) localStorage.removeItem(k);
+      }
+    } catch (e) {}
+    location.reload();
+  }
+
+  function installParentClear() {
+    var tries = 0;
+    var t = setInterval(function () {
+      var scr = document.getElementById('s-parent');
+      if (!scr) { if (++tries > 80) clearInterval(t); return; }
+      if (scr.querySelector('.yc30-wipe')) { clearInterval(t); return; }
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = '<h3 class="card-title">مسح حفظ الطفل</h3>' +
+        '<p class="card-note">بيمسح رسمات التلوين المحفوظة، وتقدّم الألعاب، والنجوم، والمستوى. الاسم والصوت والإعدادات بيفضلوا زي ما هم.</p>' +
+        '<button type="button" class="btn btn-small yc30-wipe">امسح حفظ الطفل</button>';
+      card.querySelector('button').addEventListener('click', function () {
+        if (confirm('متأكد؟ هيمسح كل التلوين وتقدّم الألعاب من الجهاز.')) clearAllSaves();
+      });
+      scr.appendChild(card);
+      clearInterval(t);
+    }, 800);
+  }
+  installParentClear();
 
   /* نخطف كارت «ألوان» من الرئيسية بدل ما نلمس كود التطبيق */
   function hook() {
