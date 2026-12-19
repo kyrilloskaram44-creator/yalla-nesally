@@ -18,7 +18,7 @@ body.yc30-lock{overflow:hidden}
 .yc30-card img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:10px}
 .yc30-card span{font-size:13px;font-weight:700;color:#4a3a2a}
 .yc30-stage{position:relative;display:flex;justify-content:center;margin:0 auto 12px}
-.yc30-canvas{width:auto;max-width:min(100%,460px);max-height:calc(100dvh - 300px);height:auto;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(120,90,50,.12);touch-action:none}
+.yc30-canvas{width:auto;max-width:min(100%,460px);max-height:calc(100dvh - 360px);height:auto;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(120,90,50,.12);touch-action:none}
 .yc30-load{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#9a8a76;font-size:14px}
 .yc30-tools{max-width:520px;margin:0 auto;display:grid;gap:10px;padding-bottom:20px;width:100%}
 .yc30-colours{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
